@@ -14,7 +14,7 @@ test -s "/usr/lib/modules/${KVER}/initramfs.img"
 
 # Thanks shellcheck, but we're deleting a system directory on purpose here
 # shellcheck disable=SC2114
-rm -rf "/boot/*"
+find /boot -mindepth 1 -delete
 rm -rf /tmp/packages /run/dnf /var/lib/dnf /var/cache/dnf /var/lib/rpm-state
 dnf5 clean all || true
 rm -rf /var/cache/* /var/log/*
