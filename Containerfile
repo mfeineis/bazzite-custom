@@ -5,12 +5,14 @@ FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
 
-FROM ghcr.io/davidbitterlich/linux-surface-fedora:latest-fc44 AS kernel
+# FROM ghcr.io/davidbitterlich/linux-surface-fedora:latest-fc44 AS kernel
+FROM ghcr.io/davidbitterlich/linux-surface-fedora:latest-fc45 AS kernel
 
 # Base Image
 # FROM ghcr.io/ublue-os/bazzite:stable@sha256:b923f92d5a5b59eb992e269383eba2744601052da9d3d1595f76e79aa6ce2df0
 # ARG BASE_IMAGE=ghcr.io/ublue-os/bazzite-dx-gnome:stable-44.20260629
-FROM ghcr.io/ublue-os/bazzite-dx-gnome:stable-44
+# FROM ghcr.io/ublue-os/bazzite-dx-gnome:stable-44
+FROM ghcr.io/ublue-os/bazzite-dx-gnome:stable-45
 COPY --from=kernel /packages /tmp/packages
 
 # FROM ghcr.io/ublue-os/bazzite:testing
